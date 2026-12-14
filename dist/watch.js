@@ -7,23 +7,30 @@ function zone(){return place?.[3]||home}
 function here(){return place||cities[0]}
 function placeName(){return place?.[0]||'Gerätezeit'}
 function ticks(wide){
- return repeat(60,i=>box(49.6,4,.8,i%5?2.45:5,'','','background:var(--dial);transform-origin:50% '+4600/(i%5?2.45:5)+'%;rotate:'+i*6+'deg;'+(i%5?'scale:.52 1;':'')))+
- repeat(wide?24:12,i=>{let a=i*Math.PI/(wide?12:6);return label(50+34*Math.sin(a),50-34*Math.cos(a),wide?4.7:8,wide?(i+12)%24:i||12,'','font-weight:500;letter-spacing:-.05em')})
+ const radius=wide?37.6:34
+ const length=wide?3.4:5
+ return repeat(60,i=>{
+  const h=i%5?2.45:length
+  return box(49.6,4,.8,h,'','','background:var(--dial);transform-origin:50% '+4600/h+'%;rotate:'+i*6+'deg;'+(i%5?'scale:.52 1;':''))
+ })+repeat(wide?24:12,i=>{
+  let a=i*Math.PI/(wide?12:6)
+  return label(50+radius*Math.sin(a),50-radius*Math.cos(a),wide?4.7:8,wide?(i+12)%24:i||12,'','font-weight:500;letter-spacing:-.04em')
+ })
 }
 function watchFace(live){
  // Centre each cap on the radius and turn its outer edge along the tangent.
  function push(angle,action){
   const rad=angle*Math.PI/180
-  const x=50+46*Math.cos(rad),y=50+46*Math.sin(rad)
+  const x=50+44.25*Math.cos(rad),y=50+44.25*Math.sin(rad)
   const tilt=angle>90?angle-180:angle
-  return `<button class="pusher side" aria-label="${action}" data-act="${action}" style="${pos(x-5,y-4,10,8)}rotate:${tilt}deg"></button>`
+  return `<button class="pusher side" aria-label="${action}" data-act="${action}" style="${pos(x-2.75,y-3.75,5.5,7.5)}rotate:${tilt}deg"></button>`
  }
  let hand=(width,length,color,deg,c)=>box(50-width/2,50-length,width,length,'hand '+c,'','background:'+color+';rotate:'+deg+'deg')
  return box(29,-55,42,210,'strap')+repeat(4,i=>box(i%2?70:24,i<2?3:77,6,20,'lug','',steel+'border-radius:1em;box-shadow:.8em 1em 1em #0003'))+
  push(-30,'Start / Runde')+push(30,'Stopp / Null')+push(210,'Farbe')+push(150,'Skala')+
  '<button class="pusher crown" aria-label="Krone" data-act="Krone"></button>'+
  box(6,6,88,88,'rim',box(4,4,92,92,'dial',box(0,0,100,100,'scale',ticks(live&&w.mode))+
- box(0,0,100,100,'sky')+label(50,30,2.6,'W E N I G E R')+label(50,35,2.5,live?'':'QUARTZ','movement','opacity:.65')+
+ box(0,0,100,100,'sky')+label(50,30,4.35,'Weniger','signature','font-weight:700;letter-spacing:-.045em')+label(50,35.6,2.45,'','movement','opacity:.8')+
  box(66,46,11,8,'',label(50,50,4.7,'14','date'),'box-shadow:inset .2em .3em .6em #0004;border-radius:.3em')+
  box(39,57,22,22,'chrono',repeat(30,i=>box(49,4,2,i%5?8:15,'','','background:var(--dial);transform-origin:50% '+4600/(i%5?8:15)+'%;rotate:'+12*i+'deg'))+box(48,9,4,41,'lap','','display:none;background:var(--dial);transform-origin:50% 100%')+box(48,9,4,41,'chronoHand','','background:#e53e20;transform-origin:50% 100%')+box(44,44,12,12,'orange','',round),round+'box-shadow:inset .25em .4em .5em #0002;background:#8881')+
  label(28,50,3,'','digital')+hand(.55,29,'#92938a',0,'home')+hand(3.2,25,'var(--dial)',305,'hour')+hand(2.15,40,'var(--dial)',60,'minute')+hand(.94,45,'var(--sec)',188,'second')+box(47.7,47.7,4.6,4.6,'','',round+'background:#ffbf00;box-shadow:0 .2em .4em #0004')+box(49,49,2,2,'','',round+black)+box(0,0,100,100,'glass')))
@@ -71,7 +78,7 @@ function updateWatch(){
  if(stamp===previousTick)return
  previousTick=stamp
  if(w.motion===0&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&document.hasFocus())$('.second').animate([{rotate:(s-6)+'deg'},{rotate:(s+.45)+'deg',offset:.65},{rotate:s+'deg'}],115);if(w.sound&&!document.hidden)tone(1600,.012,.02)
- $('.date').textContent=p.date.slice(-2);$('.digital').textContent=p.time;$('.digital').style.fontSize='3.35em';$('.digital').style.cursor='pointer';$('.digital').onclick=()=>watchAction('Zeiten')
+ $('.date').textContent=p.date.slice(-2);$('.digital').textContent=p.time;$('.digital').style.fontSize='3.35em';$('.digital').style.cursor='pointer'
  let k=p.date+p.time+here().join()+w.mode
  if(k!==lastSky){
  lastSky=k;sky=astronomy(p,ms)
@@ -83,7 +90,7 @@ function updateWatch(){
 function paintWatch(){
  save('watch',w);lastSky=previousTick=''
  $('.o1').className='object o1 '+['','focus','focus bare','focus desk'][w.view]+(w.theme===2?' silver':'')
- $('.scale').innerHTML=ticks(w.mode);$('.movement').textContent=shift?'SIMULATION':['QUARTZ','AUTOMATIC','CONTINUOUS'][w.motion]
+ $('.scale').innerHTML=ticks(w.mode);$('.movement').textContent=shift?'Zeitreise':''
  $('.deskInfo').hidden=w.view!==3
  $('.controls').innerHTML=btn(placeName()+(shift?' · '+zoned(Date.now()+shift,zone()).date:''),'Ort')+btn(['12 h','24 h','Sonne & Mond'][w.mode],'Skala')+btn('Astronomie')+btn(chrono.start?'Runde':chrono.ms?'Weiter':'Start','Start / Runde',true)+btn(chrono.start?'Stopp':'Null','Stopp / Null')+(chrono.start||chrono.ms?'<button class="running" data-act="Zeiten"></button>':btn('Zeiten','Zeiten'))+btn('Zeitreise')+(shift?btn('Jetzt','Jetzt',true):'')+btn('Timer')+btn('Ansicht')+btn('Rückseite')
  updateWatch()
@@ -117,7 +124,7 @@ function watchAction(a){
  paintWatch()
 }
 function settings(){
- show('Rückseite','<div class="back"><small>WENIGER · W 01</small><p>'+esc(w.engrave||'00 001')+'</p><small>EDITION 1</small></div>'+[['theme','Gehäuse',['Classic','Graphit','Aluminium','Tag / Nacht']],['motion','Uhrwerk',['Quarz','Automatik','Fließend']],['view','Ansicht',['Objekt','Uhr','Zifferblatt','Tischuhr']]].map(([k,l,v])=>'<label class="row">'+l+'<select data-pref="'+k+'">'+v.map((s,i)=>'<option value="'+i+'" '+(w[k]===i?'selected':'')+'>'+s+'</option>').join('')+'</select></label>').join('')+'<input id="engrave" placeholder="Gravur" maxlength="24" value="'+esc(w.engrave||'')+'">'+group(btn('Ticken '+(w.sound?'aus':'an'),'Ton')+btn('Neigung')+btn('Wach halten')+btn(w.haptic?'Haptik aus':'Haptik an','Haptik')+btn('Leuchtmasse')+btn(w.home?'Heimatzeit aus':'Heimatzeit an','Heimatzeit')+btn('Fertig','Fertig',true)))
+ show('Rückseite','<div class="back"><small>Weniger · 01</small><p>'+esc(w.engrave||'00 001')+'</p><small>Edition 1</small></div>'+[['theme','Gehäuse',['Classic','Graphit','Aluminium','Tag / Nacht']],['motion','Uhrwerk',['Quarz','Automatik','Fließend']],['view','Ansicht',['Objekt','Uhr','Zifferblatt','Tischuhr']]].map(([k,l,v])=>'<label class="row">'+l+'<select data-pref="'+k+'">'+v.map((s,i)=>'<option value="'+i+'" '+(w[k]===i?'selected':'')+'>'+s+'</option>').join('')+'</select></label>').join('')+'<input id="engrave" placeholder="Gravur" maxlength="24" value="'+esc(w.engrave||'')+'">'+group(btn('Ticken '+(w.sound?'aus':'an'),'Ton')+btn(tiltSession?'Neigung aus':'Neigung aktivieren','Neigung')+btn('Wach halten')+btn(w.haptic?'Haptik aus':'Haptik an','Haptik')+btn('Leuchtmasse')+btn(w.home?'Heimatzeit aus':'Heimatzeit an','Heimatzeit')+btn('Fertig','Fertig',true)))
  all('[data-pref]').forEach(el=>el.onchange=()=>{w[el.dataset.pref]=+el.value;paintWatch()})
  $('#engrave').oninput=e=>{w.engrave=e.target.value;$('.back p').textContent=w.engrave;save('watch',w)}
 }
@@ -137,17 +144,108 @@ function locations(weather=false){
  if(input.value.length<2){info.textContent='Bitte Ortsnamen eingeben';return}
  try{info.textContent='Suche …';let data=await json('https://geocoding-api.open-meteo.com/v1/search?language=de&name='+encodeURIComponent(input.value));if(!info.isConnected)return;list=(data.results||[]).map(v=>[v.name+', '+v.country,v.latitude,v.longitude,v.timezone]);results();info.textContent=list.length?'':'Keine Treffer'}catch{info.textContent='Suche offline. Karte und gespeicherte Orte bleiben verfügbar.'}}
 }
+let tiltSession=null
 function lighting(x,y){
- let el=$('.o1');if(!el)return
- el.style.setProperty('--light',130+x*30+'deg');el.style.setProperty('--dx',.35+x*.6+'em');el.style.setProperty('--dy',.6+y*.6+'em')
+ const el=$('.o1')
+ if(!el)return
+ x=Math.max(-1,Math.min(1,x));y=Math.max(-1,Math.min(1,y))
+ for(const [key,value] of Object.entries({
+  light:(130+x*30)+'deg',dx:(.35+x*.95)+'em',dy:(.6+y*.9)+'em',
+  glareX:(28+x*40)+'%',glareY:(18+y*52)+'%',rimAngle:(25+x*32-y*18)+'deg'
+ }))el.style.setProperty('--'+key,value)
 }
-function tilt(e){lighting(e.gamma/45,e.beta/90)}
+function stopTilt(){
+ if(!tiltSession)return
+ clearTimeout(tiltSession.timeout)
+ removeEventListener('deviceorientation',tiltSession.handle)
+ tiltSession=null
+ lighting(0,0)
+}
+async function toggleTilt(){
+ const target=$('.dial')
+ modal.close()
+ if(tiltSession){stopTilt();note('Neigung aus');return}
+ const sensor=window.DeviceOrientationEvent
+ if(!sensor)return note('Dieser Browser bietet keine Neigungsdaten an.')
+ try{
+  if(typeof sensor.requestPermission==='function'&&await sensor.requestPermission()!=='granted'){
+   note('Zugriff auf Bewegung und Ausrichtung verweigert. Bitte in Safari erlauben.')
+   return
+  }
+ }catch{note('Safari konnte die Sensorfreigabe nicht abrufen.');return}
+ if(!target.isConnected||tiltSession)return
+ let origin=null
+ function handle({beta,gamma}){
+  if(!Number.isFinite(beta)||!Number.isFinite(gamma))return
+  const rad=Math.PI/180
+  const a=(window.screen.orientation?.angle??window.orientation??0)*rad
+  const u=Math.sin(gamma*rad)*Math.cos(beta*rad),v=Math.sin(beta*rad)
+  const x=u*Math.cos(a)+v*Math.sin(a),y=v*Math.cos(a)-u*Math.sin(a)
+  if(!origin||origin.a!==a){
+   if(!origin){clearTimeout(tiltSession.timeout);note('Neigung aktiv')}
+   origin={x,y,a}
+  }
+  lighting((x-origin.x)*3,(y-origin.y)*3)
+ }
+ note('Warte auf Sensorwerte …')
+ tiltSession={handle,timeout:setTimeout(()=>{
+  stopTilt();note('Keine Sensordaten. Bitte Bewegung und Ausrichtung in Safari prüfen.')
+ },4500)}
+ addEventListener('deviceorientation',handle)
+}
+
+function bindDial(dial){
+ let first=null,timer,lightTimer,spread=0
+ const fingers=new Map()
+ function cancelTap(){clearTimeout(timer);first=null}
+ function tap(p){
+  if(first&&Math.hypot(first.x-p.x,first.y-p.y)<42){
+   cancelTap();watchAction('Ansicht');return
+  }
+  cancelTap();first=p
+  timer=setTimeout(()=>{
+   first=null
+   if(modal.open)return
+   if(p.digital){watchAction('Zeiten');return}
+   dial.classList.add('lit')
+   clearTimeout(lightTimer)
+   lightTimer=setTimeout(()=>dial.classList.remove('lit'),3000)
+  },330)
+ }
+ const distance=()=>{const [a,b]=fingers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
+ dial.onpointerdown=e=>{
+  if(e.button!==0)return
+  dial.setPointerCapture(e.pointerId)
+  fingers.set(e.pointerId,{x:e.clientX,y:e.clientY,startX:e.clientX,startY:e.clientY,at:performance.now(),digital:!!e.target.closest('.digital')})
+  if(fingers.size>1){
+   cancelTap()
+   for(const p of fingers.values())p.skip=true
+   spread=fingers.size===2?distance():0
+  }
+ }
+ dial.onpointermove=e=>{
+  const p=fingers.get(e.pointerId)
+  if(!p)return
+  p.x=e.clientX;p.y=e.clientY
+  if(Math.hypot(p.x-p.startX,p.y-p.startY)>14)p.skip=true
+  if(fingers.size===2&&spread){
+   const delta=distance()-spread
+   if(Math.abs(delta)>36){w.view=delta>0?2:0;spread=0;paintWatch()}
+  }
+ }
+ dial.onpointerup=e=>{
+  const p=fingers.get(e.pointerId)
+  fingers.delete(e.pointerId)
+  if(p&&!p.skip&&performance.now()-p.at<500&&Math.hypot(e.clientX-p.startX,e.clientY-p.startY)<=14)tap(p)
+ }
+ dial.onpointercancel=dial.onlostpointercapture=e=>{if(fingers.delete(e.pointerId))cancelTap()}
+ return ()=>{cancelTap();clearTimeout(lightTimer);fingers.clear()}
+}
 function initWatch(){
  paintWatch()
  const dial=$('.dial'),crown=$('[data-act="Krone"]')
- dial.ondblclick=()=>watchAction('Ansicht')
- let spread=0;dial.ontouchstart=e=>{if(e.touches.length===2)spread=Math.abs(e.touches[0].clientX-e.touches[1].clientX)};dial.ontouchmove=e=>{if(spread&&e.touches.length===2){let diff=Math.abs(e.touches[0].clientX-e.touches[1].clientX)-spread;if(Math.abs(diff)>36){w.view=diff>0?2:0;spread=0;paintWatch()}}};dial.ontouchend=()=>spread=0;
- $('.stage').onpointermove=e=>lighting(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)
+ const unbind=bindDial(dial)
+ $('.stage').onpointermove=e=>{if(!tiltSession&&e.pointerType==='mouse')lighting(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)}
  let wait,drag,held=false
  crown.onpointerdown=e=>{held=false;drag={x:e.clientX,y:e.clientY,s:shift};crown.setPointerCapture(e.pointerId);wait=setTimeout(()=>{held=true;drag=null;settings()},650)}
  crown.onpointermove=e=>{if(!drag)return;let d=drag.y-e.clientY;if(Math.abs(d)<4)return;held=true;clearTimeout(wait);shift=drag.s+Math.round(d/4)*(e.clientX-drag.x>15?86400000:60000);w.mode=2;paintWatch()}
@@ -155,7 +253,7 @@ function initWatch(){
  crown.onclick=e=>{if(held)e.stopPropagation()}
  let t
  function frame(){if(!document.hidden)updateWatch();t=setTimeout(frame,document.hidden?1000:chrono.start||w.motion===2?33:w.motion?90:200)}
- frame();cleanup=()=>{clearTimeout(t);clearTimeout(wait);removeEventListener('deviceorientation',tilt);wake?.release();shift=0}
+ frame();cleanup=()=>{clearTimeout(t);clearTimeout(wait);unbind();stopTilt();wake?.release();shift=0}
 }
 function sunDot(p){
  const a=(p.h+p.m/60)*Math.PI/12
