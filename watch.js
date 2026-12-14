@@ -11,10 +11,17 @@ function ticks(wide){
  repeat(wide?24:12,i=>{let a=i*Math.PI/(wide?12:6);return label(50+34*Math.sin(a),50-34*Math.cos(a),wide?4.7:8,wide?(i+12)%24:i||12,'','font-weight:500;letter-spacing:-.05em')})
 }
 function watchFace(live){
- let push=(x,y,a,h=8)=>`<button class="pusher" aria-label="${a}" data-act="${a}" style="${pos(x,y,9,h)}${h>8?'background:repeating-linear-gradient(#888 0 .36em,#eee .4em .8em);touch-action:none':''}"></button>`
+ // Centre each cap on the radius and turn its outer edge along the tangent.
+ function push(angle,action){
+  const rad=angle*Math.PI/180
+  const x=50+46*Math.cos(rad),y=50+46*Math.sin(rad)
+  const tilt=angle>90?angle-180:angle
+  return `<button class="pusher side" aria-label="${action}" data-act="${action}" style="${pos(x-5,y-4,10,8)}rotate:${tilt}deg"></button>`
+ }
  let hand=(width,length,color,deg,c)=>box(50-width/2,50-length,width,length,'hand '+c,'','background:'+color+';rotate:'+deg+'deg')
  return box(29,-55,42,210,'strap')+repeat(4,i=>box(i%2?70:24,i<2?3:77,6,20,'lug','',steel+'border-radius:1em;box-shadow:.8em 1em 1em #0003'))+
- push(84,23,'Start / Runde')+push(84,69,'Stopp / Null')+push(7,23,'Farbe')+push(7,69,'Skala')+push(91,43,'Krone',14)+
+ push(-30,'Start / Runde')+push(30,'Stopp / Null')+push(210,'Farbe')+push(150,'Skala')+
+ '<button class="pusher crown" aria-label="Krone" data-act="Krone"></button>'+
  box(6,6,88,88,'rim',box(4,4,92,92,'dial',box(0,0,100,100,'scale',ticks(live&&w.mode))+
  box(0,0,100,100,'sky')+label(50,30,2.6,'W E N I G E R')+label(50,35,2.5,live?'':'QUARTZ','movement','opacity:.65')+
  box(66,46,11,8,'',label(50,50,4.7,'14','date'),'box-shadow:inset .2em .3em .6em #0004;border-radius:.3em')+
