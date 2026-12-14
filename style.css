@@ -23,11 +23,11 @@ dialog{border:none;background:#faf9f6;color:inherit;border-radius:18px;padding:3
 @media(max-height:520px) and (orientation:landscape){.detail .stage{min-height:220px;height:calc(100svh - 126px)}.detail header,.controls{padding-block:6px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .strap{background:linear-gradient(90deg,#181916,#373834 6%,#20201e 10%,#292a28 88%,#171816 93%,#353632 97%,#181916),#222;box-shadow:1em 2em 3em #0003}.strap:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(5deg,transparent 0 .25em,#fff1 .3em .39em)}
-.o1{--face:#f9f8f2;--dial:#181916;--rim:conic-gradient(from 25deg,#989993,#fafaf9,#aaa9a1,#747570,#f6f7f3,#a4a59e,#fcfcfc,#989993);--sec:#ffbf00}
-.o1.dark{--face:#20211f;--dial:#eee;--rim:conic-gradient(#292a29,#484a48,#1d1d1b,#484946,#292a29)}
+.o1{--face:#f9f8f2;--dial:#181916;--rim:conic-gradient(from var(--rimAngle,25deg),#989993,#fafaf9,#aaa9a1,#747570,#f6f7f3,#a4a59e,#fcfcfc,#989993);--sec:#ffbf00}
+.o1.dark{--face:#20211f;--dial:#eee;--rim:conic-gradient(from var(--rimAngle,25deg),#292a29,#484a48,#1d1d1b,#484946,#292a29)}
 .o1.silver{--face:#dedfdc}.rim{background:var(--rim);border-radius:50%;box-shadow:inset .25em .3em .45em #fff7,inset -.3em -.4em .5em #0005,0 .7em #71726e,var(--shade)}
 .dial{border-radius:50%;color:var(--dial);background:var(--face);box-shadow:0 0 0 .65em #30312f,inset 1em 1.6em 2em #0003;transition:background .3s}
-.glass{pointer-events:none;border-radius:50%;background:linear-gradient(var(--light,130deg),#fff3,transparent 40%,transparent 60%,#fff1);box-shadow:inset .3em .4em .45em #fff5}
+.glass{pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at var(--glareX,28%) var(--glareY,18%),#fff3,transparent 46%),linear-gradient(var(--light,130deg),#fff3,transparent 40%,transparent 60%,#fff1);box-shadow:inset .3em .4em .45em #fff5}
 .hand{transform-origin:50% 100%;box-shadow:var(--dx,.35em) var(--dy,.65em) .65em #0004}
 .pusher{background:linear-gradient(#777,#fdfdfc 22%,#bbb 56%,#7d7e78 96%);border-radius:.7em;box-shadow:.4em .5em .7em #0003}
 .pusher:before{content:'';position:absolute;inset:-1.6em -1em;min-height:40px;min-width:34px}.pusher:active{scale:.86}
@@ -43,9 +43,15 @@ input[type=range]{width:min(42vw,280px)}.controls output{font-variant-numeric:ta
 @media(max-width:620px){.detail .o2{width:min(130cqw,97cqh);font-size:min(1.3cqw,.97cqh)}.detail .stage:has(.o2){height:calc(100svh - 88px)}.detail .o2 .key{font-size:inherit}.detail .stage:has(.o1){height:calc(100svh - 244px)}.detail .o1{max-width:100%}.controls button{font-size:15px}.detail .o11{width:min(112cqw,91cqh);font-size:min(1.12cqw,.91cqh)}}
 .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 .detail:has(.o2) .controls{display:none}
-.detail .o1 .dial{touch-action:manipulation}
+.detail .o1 .dial{touch-action:none;cursor:pointer;-webkit-touch-callout:none}
 .detail .o1 .dial.lume .hand:not(.second){background:#adecc3!important;box-shadow:0 0 1.1em #79faac}
 .detail .o1 .dial.lume .scale{color:#adecc3;text-shadow:0 0 .4em #89efa9}
-.o1 .crown{left:91%;top:43%;width:9%;height:14%;background:repeating-linear-gradient(#888 0 .36em,#eee .4em .8em);touch-action:none}
-.o1 .side:before{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:125%;height:145%;min-width:44px;min-height:44px}
-.tile .home{display:none}.home{background:repeating-linear-gradient(#93948e 0 1.5em,transparent 1.5em 2em)!important;box-shadow:none}.detail .dial{touch-action:pan-y}.detail .dial.lume .scale,.detail .dial.lume .hand:not(.second){animation:glow 18s ease-out forwards}@keyframes glow{0%{filter:brightness(1.2)}100%{filter:brightness(.85)}}
+.o1 .crown{left:92%;top:44.5%;width:5.5%;height:11%;background:repeating-linear-gradient(#888 0 .36em,#eee .4em .8em);touch-action:none}
+.o1 .pusher:before{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:125%;height:145%;min-width:44px;min-height:44px}
+.tile .home{display:none}.home{background:repeating-linear-gradient(#93948e 0 1.5em,transparent 1.5em 2em)!important;box-shadow:none}.detail .dial.lume .scale,.detail .dial.lume .hand:not(.second){animation:glow 18s ease-out forwards}@keyframes glow{0%{filter:brightness(1.2)}100%{filter:brightness(.85)}}
+
+.o1 .rim{pointer-events:none}
+.detail .o1 .dial{pointer-events:auto}
+.o1 .side{border-radius:.55em;background:linear-gradient(#999b98,#eee 20%,#c4c5c1 65%,#858681);box-shadow:.17em .25em .42em #0003}
+.o1 .dial.lit{background:#fffde1;box-shadow:0 0 0 .65em #30312f,inset 0 0 5em #ffcd5580}
+.o1.dark .dial.lit{background:#314644;color:#e0fff0;--dial:#d2fbe2;box-shadow:0 0 0 .65em #171815,inset 0 0 6em #7cf9ca50}
