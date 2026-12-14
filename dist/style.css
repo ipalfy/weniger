@@ -46,6 +46,6 @@ input[type=range]{width:min(42vw,280px)}.controls output{font-variant-numeric:ta
 .detail .o1 .dial{touch-action:manipulation}
 .detail .o1 .dial.lume .hand:not(.second){background:#adecc3!important;box-shadow:0 0 1.1em #79faac}
 .detail .o1 .dial.lume .scale{color:#adecc3;text-shadow:0 0 .4em #89efa9}
-.o1 .pusher:not([data-act=Krone]){width:10%!important}
-.o1 .pusher[data-act=Farbe],.o1 .pusher[data-act=Skala]{margin-left:-1%}
+.o1 .crown{left:91%;top:43%;width:9%;height:14%;background:repeating-linear-gradient(#888 0 .36em,#eee .4em .8em);touch-action:none}
+.o1 .side:before{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:125%;height:145%;min-width:44px;min-height:44px}
 .tile .home{display:none}.home{background:repeating-linear-gradient(#93948e 0 1.5em,transparent 1.5em 2em)!important;box-shadow:none}.detail .dial{touch-action:pan-y}.detail .dial.lume .scale,.detail .dial.lume .hand:not(.second){animation:glow 18s ease-out forwards}@keyframes glow{0%{filter:brightness(1.2)}100%{filter:brightness(.85)}}
